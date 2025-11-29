@@ -1,8 +1,10 @@
 # QSR MVP - Cart Abandonment Risk Scoring System
 
-A complete Python system for generating cart abandonment scenarios and predicting abandonment risk in real-time using machine learning.
+A complete system for generating cart abandonment scenarios, predicting abandonment risk in real-time using machine learning, and monitoring sessions through a live dashboard.
 
-**Quick Start**: See [QUICK_START.md](QUICK_START.md) to get running in 5 minutes.
+**Quick Start**: See [QUICK_START.md](QUICK_START.md) to get the backend running in 5 minutes.
+
+**Full Setup**: See [FULL_SETUP.md](FULL_SETUP.md) for complete backend + frontend setup.
 
 ## Features
 
@@ -146,10 +148,23 @@ Run it with:
 python example_integration.py
 ```
 
+## Project Components
+
+This system consists of two parts:
+
+1. **Backend API** (this directory): Python-based ML model and REST API
+2. **Frontend Dashboard** (`../qsr_mvp_ui`): React-based real-time monitoring dashboard
+
 ## Requirements
 
+### Backend
 - Python >= 3.12
 - scikit-learn >= 1.3.0
 - numpy >= 1.24.0
 - flask >= 3.0.0
 - requests >= 2.31.0
+
+### Frontend
+- Node.js >= 18
+- pnpm (or npm/yarn)
+- See `../qsr_mvp_ui/README.md` for details
