@@ -232,7 +232,7 @@ def main():
     """Generate and save events"""
     generator = EventGenerator()
     
-    print("Generating 5000 user sessions with cart abandonment scenarios...")
+    print("Generating 5001 user sessions with cart abandonment scenarios...")
     events = generator.generate_bulk_events(count=5000, abandonment_rate=0.7)
     
     print(f"Generated {len(events)} total events")

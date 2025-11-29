@@ -8,5 +8,10 @@ wheels/
 
 # Virtual environments
 .venv
-*.json
+
+# Generated data and models
+cart_events.json
+abandonment_model.pkl
+
+# Legacy
 hello.py

@@ -1,9 +1,12 @@
-# QSR MVP - Cart Abandonment Event Generator
+# QSR MVP - Cart Abandonment Risk Scoring System
 
-A Python service that generates realistic cart abandonment scenarios for testing and analysis.
+A complete Python system for generating cart abandonment scenarios and predicting abandonment risk in real-time using machine learning.
+
+**Quick Start**: See [QUICK_START.md](QUICK_START.md) to get running in 5 minutes.
 
 ## Features
 
+### Event Generation
 - Simulates complete user journeys: browsing → cart building → checkout → abandonment/completion
 - Creates synthetic event streams mimicking real user patterns
 - Supports multiple abandonment types:
@@ -17,15 +20,96 @@ A Python service that generates realistic cart abandonment scenarios for testing
 - Generates high-volume data (default: 5000 sessions, ~55k events)
 - Configurable abandonment rate (default: 70%)
 
-## Usage
+### Risk Scoring Engine
+- Lightweight ML model using scikit-learn's Gradient Boosting
+- Pre-trained on synthetic historical data
+- Real-time risk scoring (0-100 scale)
+- Predicts abandonment reasons
+- REST API for easy integration
 
-Run the event generator:
+## Installation
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+For detailed setup instructions, see [SETUP.md](SETUP.md).
+
+## Quick Start
+
+### 1. Generate Training Data
 
 ```bash
 python event_generator.py
 ```
 
-This will generate `cart_events.json` containing all simulated events.
+This creates `cart_events.json` with ~55k events from 5000 sessions.
+
+### 2. Train the Model
+
+```bash
+python model_trainer.py
+```
+
+This trains the ML model and saves it as `abandonment_model.pkl`.
+
+### 3. Start the API Server
+
+```bash
+python risk_api.py
+```
+
+The API will be available at `http://localhost:5001`.
+
+### 4. Test the API
+
+In a new terminal:
+
+```bash
+python test_api.py
+```
+
+## API Endpoints
+
+### POST /api/risk-assessment
+
+Assess abandonment risk for a single session.
+
+**Request:**
+```json
+{
+  "session_id": "session_123",
+  "cart_value": 250.50,
+  "cart_items": 3,
+  "session_duration": 180,
+  "browse_count": 8,
+  "add_to_cart_count": 3,
+  "view_cart_count": 2,
+  "avg_time_between_events": 15.5,
+  "delivery_fee": 12.99
+}
+```
+
+**Response:**
+```json
+{
+  "session_id": "session_123",
+  "risk_score": 85,
+  "risk_level": "high",
+  "predicted_reason": "high_delivery_fee",
+  "confidence": 0.8523
+}
+```
+
+### POST /api/batch-assessment
+
+Assess risk for multiple sessions at once.
+
+### GET /api/health
+
+Health check endpoint.
 
 ## Event Types
 
@@ -37,15 +121,35 @@ This will generate `cart_events.json` containing all simulated events.
 - `checkout_complete` - Successful purchase
 - `cart_abandon` - Cart abandonment with reason
 
-## Output
+## Model Features
 
-The service generates a JSON file with detailed event data including:
-- Event IDs and timestamps
-- Session and user IDs
-- Product details
-- Cart value and item count
-- Abandonment reasons and metadata
+The ML model uses these features for prediction:
+- Cart value
+- Number of items in cart
+- Session duration
+- Browse count
+- Add to cart count
+- View cart count
+- Average time between events
+- Delivery fee presence and amount
+
+## Integration Example
+
+See `example_integration.py` for a complete example showing:
+- Real-time risk monitoring during checkout
+- Batch analysis of multiple sessions
+- Taking action based on risk levels
+- Client library usage
+
+Run it with:
+```bash
+python example_integration.py
+```
 
 ## Requirements
 
 - Python >= 3.12
+- scikit-learn >= 1.3.0
+- numpy >= 1.24.0
+- flask >= 3.0.0
+- requests >= 2.31.0
